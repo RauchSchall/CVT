@@ -1,0 +1,49 @@
+
+(rules PCB gb_flash.dsn
+  (snap_angle 
+    fortyfive_degree
+  )
+  (rule
+    (width 200.0)
+    (clearance 200.0)
+    (clearance 100.0 (type smd_to_turn_gap))
+    (clearance 50.0 (type smd))
+    (clearance 500.0 (type "board_edge"))
+  )
+  (padstack "Via[0-1]_600:300_um"
+    (shape
+      (circle F.Cu 600.0 0.0 0.0)
+    )
+    (shape
+      (circle B.Cu 600.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_600:300_um" "Via[0-1]_600:300_um" default
+  )
+  (via_rule
+    default "Via[0-1]_600:300_um"
+  )
+  (via_rule
+    default "Via[0-1]_600:300_um"
+  )
+  (class default
+    VSS "unconnected-(U1-INTB-Pad19)" "unconnected-(U1-NC-Pad14)" "unconnected-(U1-NC-Pad11)" "unconnected-(U1-INTA-Pad20)" "unconnected-(U2-NC-Pad28)" "unconnected-(U2-NC-Pad30)" "unconnected-(U2-NC-Pad27)"
+    "unconnected-(U2-NC-Pad55)" "unconnected-(U2-RY{slash}*BY-Pad17)" "unconnected-(U2-NC-Pad1)" "unconnected-(U2-NC-Pad56)" /DQ7 /SCL /DQ8 /A1
+    /DQ4 /A3 /DQ2 /A22 /DQ12 /DQ3 "unconnected-(J2-5V-Pad2)" /DQ14
+    +3.3V /WE# /DQ10 /DQ6 /DQ15 /DQ13 /DQ1 /OE#
+    /DQ11 /A4 /A0 "unconnected-(J2-5V-Pad4)" "unconnected-(J2-BCM0_ID_SD-Pad27)" /DQ5 /DQ0 /SDA
+    /DQ9 /A5 /A2 /A20 /A18 /A14 /A9 /A7
+    /A19 /A13 /A6 /A11 /A10 /A17 /A16 /A21
+    /A15 /A12 /A8
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 200.0)
+    )
+    (circuit 
+      (use_layer F.Cu B.Cu)
+    )
+  )
+)

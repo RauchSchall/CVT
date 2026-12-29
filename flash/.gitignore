@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+
+# Third-party reference material fetched for comparison only. Not part of
+# this project's source: `other/` holds a NintendulatorNRS snapshot plus a
+# commercial ROM dump, and `vendor_emu/` holds a ~2 GB VT03 emulator tree
+# (the VT03 is a different chip from the VT18 and is not an authority for
+# it). See docs/VT18_MENU_TRANSFER_EVIDENCE.md for what the vendor SDK
+# assets in DEMO/ are used for.
+other/
+vendor_emu/
+
+# Scratch render output from one-off experiments.
+reports/sel4_rec4.json
+reports/sel4_rec4.png
+reports/sel4_rec4.lcd.png
