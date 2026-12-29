@@ -1,64 +1,68 @@
-# VT18 custom ROM production tree
+# CVT VT18 emulator and custom ROM tools
 
-This repository now contains the production VT18 custom-ROM image, its source
-ROMs, and the minimal toolchain for building and testing boot-art derivatives.
+This repository contains the CVT VT18 emulator source, custom-ROM build tools,
+and the GB flash programmer hardware sources. ROM images, boot artwork, and
+generated build products are intentionally not published.
 
-## Production image
+## Build and run the emulator
 
-`custom_rom/np_final_custom_rom.bin` is the current base image:
-
-```text
-sha256 9d158b3672eda24a9ddcb4740481b664c1483edbde038aab0d002e140325bccd
-```
-
-Derivative outputs live in `custom_rom/bin/`. Source `.nes` ROMs used by the
-project live in `custom_rom/roms/`.
-
-## Build a boot-art derivative
+Ubuntu/Debian dependencies:
 
 ```sh
-python3 tools/custom_nes/build_boot_variant.py \
-  --base custom_rom/np_final_custom_rom.bin \
-  --png custom_rom/bin/custom_rom.png \
-  --out custom_rom/bin/custom_rom.bin
+sudo apt install cmake g++ libsdl2-dev
 ```
 
-The builder may change only the boot-art group: band atlases, boot RLE,
-palettes, and the boot mode byte. It refuses any change to the loader, menu,
-game payloads, template page, or reset vector.
-
-## Verify
+From the repository root:
 
 ```sh
-python3 tools/custom_nes/verify_flash.py custom_rom/bin/custom_rom.bin
-python3 tools/custom_nes/verify_flash.py custom_rom/bin/custom_rom.bin readback.bin
+cmake -S cvt -B cvt/build -DCMAKE_BUILD_TYPE=Release
+cmake --build cvt/build -j8
 ```
 
-A readback comparison reports byte-for-byte mismatches. If a stock reference is
-not present, the optional stock-delta report is skipped and the readback check
-still works.
+Run any 16 MiB VT18 flash image:
 
-## Test the emulator
+```sh
+./cvt/build/cvt /path/to/your-rom.bin
+```
+
+SDL opens the video window and audio device when available. Player 1 uses
+Z/X, Space/Enter and the arrow keys; Player 2 uses G/H, T/Y and I/K/J/L.
+Escape closes the window.
+
+Useful options:
+
+```sh
+--no-audio
+--frames 600
+--capture screenshots
+--wav output.wav
+--input-script script.json
+```
+
+## Tests
 
 ```sh
 ./run_tests.sh
 ```
 
-The CVT test suite is self-contained. Run an image directly with:
+The CVT test suite is self-contained and needs no ROM image or research data.
+
+## Custom ROM tools
+
+`tools/custom_nes/` contains the boot-art builder and image verifier. Point the
+tools at your own `custom_rom` files; no binaries or PNG artwork are included.
 
 ```sh
-cvt/build/cvt custom_rom/np_final_custom_rom.bin
+python3 tools/custom_nes/build_boot_variant.py \
+  --base /path/to/base.bin \
+  --png /path/to/art.png \
+  --out /path/to/variant.bin
 ```
-
-The headless survey tool is `cvt/build/cvt_survey`.
 
 ## Repository layout
 
-- `custom_rom/np_final_custom_rom.bin` - production base image.
-- `custom_rom/bin/` - derivative binaries and boot-art PNGs.
-- `custom_rom/roms/` - source NES ROMs.
-- `tools/custom_nes/` - boot-variant builder and image verifier.
 - `cvt/` - fixed VT18 emulator and self-contained CTest suite.
+- `tools/custom_nes/` - boot-art builder and image verifier.
 - `flash/` - GB flash programmer sources, KiCad design, Gerbers and production files.
 - `docs/` - hardware PDFs and images (no Markdown files).
 

@@ -1,5 +1,16 @@
 # GB_SW flash programming README
 
+## Building the flash utilities
+
+The tools require a Raspberry Pi and the GB flash hat. From this directory:
+
+```sh
+cd GB_SW
+make
+```
+
+This builds `gb_write`, `gb_dump` and `gb_test`.
+
 ## Successful setup (2026-12-17)
 
 - Tools: committed `GB_SW` sources from `gitlab.com/richard.george/GB`, commit `60ae9fb` (`GB_SW: add gb_test MCP23017 output walker`).

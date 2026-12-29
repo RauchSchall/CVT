@@ -20,12 +20,14 @@ Or use the repository test wrapper:
 
 ## Invocation
 
+From the repository root:
+
 ```sh
-./cvt/build/cvt custom_rom/np_final_custom_rom.bin
-./cvt/build/cvt custom_rom/bin/custom_rom.bin --frames 600
+./cvt/build/cvt /path/to/your-rom.bin
+./cvt/build/cvt /path/to/your-rom.bin --frames 600
 ```
 
-The positional input is an arbitrary binary image. SDL2 opens a 256x240 game
+The positional input is a 16 MiB VT18 flash image. SDL2 opens a 256x240 game
 window and audio device independently when available; a missing device is
 skipped without preventing use of the other frontend.
 
