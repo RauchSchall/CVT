@@ -1,0 +1,46 @@
+# Local emulator/runtime state
+/.wine/
+/wine-m/
+/.agents/
+/.aws/
+/.codex/
+/.gitrepo/
+**/__pycache__/
+*.py[cod]
+
+# Regenerable raw evidence dumps (summaries stay tracked)
+research/evidence/round28/raw/
+research/evidence/round30/phase_b/raw/
+research/evidence/round30/b1_ablation.jsonl
+research/evidence/round30/g6b_2006/firmware_games.json
+research/evidence/round41/captures/
+artifacts/round39_bg_probe/*/probe_*.json
+
+# Pre-flash build products (untracked)
+out/preflash/
+
+# User-supplied custom ROMs (never push)
+/custom_rom/
+
+# Round 39 regenerable 235-title census payload (summary is committed)
+research/evidence/round39/census/census_*.json
+# Round 29 generated launch snapshots (manifest is committed)
+research/evidence/round29/raw/cache/
+
+# Round 32 play-mode local output
+/bugs/
+/play_saves/
+/screenshot_*.png
+
+# CVT build tree
+/cvt/build/
+
+# Generated preview written by out/build_game_select_submenu.py
+/out/game_select_submenu_preview.png
+
+# Hardware-test image variants (regenerate with tools/custom_nes/hwtest_variants.py)
+out/hwtest/*.bin
+
+# Publication policy: never publish ROM images or user-created artwork
+*.bin
+*.png
