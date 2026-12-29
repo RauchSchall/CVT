@@ -3,9 +3,9 @@
 
 Usage:
     python3 tools/custom_nes/build_boot_variant.py \
-        --base custom_rom/np_final_castlevania.bin \
-        --png custom_rom/bin/marie.png \
-        --out custom_rom/bin/marie.bin
+        --base custom_rom/np_final_custom_rom.bin \
+        --png custom_rom/bin/custom_rom.png \
+        --out custom_rom/bin/custom_rom.bin
 
 Only boot-asset group B may differ: band atlases 0x0F4000-0x0FE000,
 nametable/attribute RLE at 0x06A000-0x06E000, scanline/palette data
@@ -22,7 +22,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/custom_nes"))
 
-from build_marius_boot import apply  # noqa: E402
+from build_custom_rom_boot import apply  # noqa: E402
 from verify_flash import GROUPS  # noqa: E402
 
 B_RANGES = [r for name, ranges in GROUPS if name == "B" for r in ranges]

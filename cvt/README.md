@@ -21,8 +21,8 @@ Or use the repository test wrapper:
 ## Invocation
 
 ```sh
-./cvt/build/cvt custom_rom/np_final_castlevania.bin
-./cvt/build/cvt custom_rom/bin/marie.bin --frames 600
+./cvt/build/cvt custom_rom/np_final_custom_rom.bin
+./cvt/build/cvt custom_rom/bin/custom_rom.bin --frames 600
 ```
 
 The positional input is an arbitrary binary image. SDL2 opens a 256x240 game
@@ -52,5 +52,5 @@ The CTest suite covers the CPU, bus, PPU, renderer, timers, audio, DMA, flash
 device, input scripts, frame capture and the environment envelope. The suite is
 self-contained and needs no stock image or research data.
 
-The port ledger is in [`docs/PORTING.md`](../docs/PORTING.md). The architecture
-overview is in [`docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md).
+The public repository keeps only this build/test README for CVT; the full
+research notes and architecture files are not part of the publication.

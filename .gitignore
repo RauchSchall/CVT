@@ -8,7 +8,7 @@
 **/__pycache__/
 *.py[cod]
 
-# Regenerable raw evidence dumps (summaries stay tracked)
+# Regenerable raw evidence dumps (metadata stays tracked)
 research/evidence/round28/raw/
 research/evidence/round30/phase_b/raw/
 research/evidence/round30/b1_ablation.jsonl

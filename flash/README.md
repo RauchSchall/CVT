@@ -106,12 +106,12 @@ afterward passed with 0 failures:
 The README write command was then retried without modifying any utility:
 
 ```bash
-~/GB_SW_repo/gb_write --no-id-check -y ~/GB_SW/marius.bin
+~/GB_SW_repo/gb_write --no-id-check -y ~/GB_SW/custom_rom.bin
 ```
 
-Target `marius.bin` SHA-256:
+Target `custom_rom.bin` SHA-256:
 `bd2db04c8ebb7e2c8b84ed63da1535a22b766907d9eb463c1d31dc74891332b7`.
-Retry log: `~/GB_SW/write_marius_retry.log`.
+Retry log: `~/GB_SW/write_custom_rom_retry.log`.
 
 Write result:
 
@@ -120,34 +120,34 @@ Done in 1012.8 s: 34 sectors unchanged, 93 erased, 94 programmed (5742050 words)
 ```
 
 Exit code 0; no failures or protection timeouts in
-`~/GB_SW/write_marius_retry.log`.
+`~/GB_SW/write_custom_rom_retry.log`.
 
 ## Readback verification
 
 Used the committed `gb_dump` with default settings for two independent full
 16 MiB readbacks after the write:
 
-- `/tmp/post_marius_read_1.bin`: SHA-256 `bd2db04c8ebb7e2c8b84ed63da1535a22b766907d9eb463c1d31dc74891332b7`
-- `/tmp/post_marius_read_2.bin`: SHA-256 `bd2db04c8ebb7e2c8b84ed63da1535a22b766907d9eb463c1d31dc74891332b7`
+- `/tmp/post_custom_rom_read_1.bin`: SHA-256 `bd2db04c8ebb7e2c8b84ed63da1535a22b766907d9eb463c1d31dc74891332b7`
+- `/tmp/post_custom_rom_read_2.bin`: SHA-256 `bd2db04c8ebb7e2c8b84ed63da1535a22b766907d9eb463c1d31dc74891332b7`
 
-Both full readbacks matched the target `~/GB_SW/marius.bin`
-(`bd2db04c…`) byte-for-byte. The flash now carries `marius.bin`. Flashing and
+Both full readbacks matched the target `~/GB_SW/custom_rom.bin`
+(`bd2db04c…`) byte-for-byte. The flash now carries `custom_rom.bin`. Flashing and
 readback verification are not gameplay verification; no board gameplay result
 is claimed here.
 
-## 2026-12-20: jens.bin flash and readback
+## 2026-12-20: custom_rom.bin flash and readback
 
 After the next power-up, the protection check showed Lock Register `0xFFFF`,
 0 PPB-protected sectors, 0 DYB-protected sectors and 0 ASV-protected sectors;
 no unlock was needed. The pre-write full readback was
 `396e636d87a4d30f6d22f86fbd810334a47c9f29571e96a3cc82a45aefe9fee2`
-(stock-like minus the first 16 bytes), not `marius.bin`, consistent with a
+(stock-like minus the first 16 bytes), not `custom_rom.bin`, consistent with a
 fresh/replaced flash.
 
 Write command:
 
 ```bash
-~/GB_SW_repo/gb_write --no-id-check -y ~/GB_SW/jens.bin
+~/GB_SW_repo/gb_write --no-id-check -y ~/GB_SW/custom_rom.bin
 ```
 
 Result:
@@ -156,20 +156,20 @@ Result:
 Done in 631.3 s: 34 sectors unchanged, 93 erased, 94 programmed (5741835 words)
 ```
 
-Exit code 0; no failures in `~/GB_SW/write_jens.log`.
+Exit code 0; no failures in `~/GB_SW/write_custom_rom.log`.
 
 ## Readback verification
 
 Two independent full 16 MiB `gb_dump` readbacks after the write:
 
-- `/tmp/post_jens_read_1.bin`: SHA-256 `8861a759cb1ff6ce60f4f902ebb625549b7bd16dca5d7df8dc1fea448080287d`
-- `/tmp/post_jens_read_2.bin`: SHA-256 `8861a759cb1ff6ce60f4f902ebb625549b7bd16dca5d7df8dc1fea448080287d`
+- `/tmp/post_custom_rom_read_1.bin`: SHA-256 `8861a759cb1ff6ce60f4f902ebb625549b7bd16dca5d7df8dc1fea448080287d`
+- `/tmp/post_custom_rom_read_2.bin`: SHA-256 `8861a759cb1ff6ce60f4f902ebb625549b7bd16dca5d7df8dc1fea448080287d`
 
-Both matched `~/GB_SW/jens.bin` (`8861a759…`) byte-for-byte. The flash now
-carries `jens.bin`. Flashing/readback is not gameplay verification; no board
+Both matched `~/GB_SW/custom_rom.bin` (`8861a759…`) byte-for-byte. The flash now
+carries `custom_rom.bin`. Flashing/readback is not gameplay verification; no board
 gameplay result is claimed.
 
-## 2026-12-20: Macronix MX29GL128E replacement and tobi.bin flash
+## 2026-12-20: Macronix MX29GL128E replacement and custom_rom.bin flash
 
 The Spansion S29GL128N was replaced with a pin-compatible Macronix
 MX29GL128E (56-TSOP). Read-only diagnostics confirmed the Macronix
@@ -181,7 +181,7 @@ manufacturer `0xC2` because it expects Spansion `0x0001`; use
 `--no-id-check`.
 
 The first programming attempt failed at word `0x000010` (data `0x00DD`) with
-a DQ6 solder fault (`~/GB_SW/write_tobi_dq6_fail.log`). After reflowing the
+a DQ6 solder fault (`~/GB_SW/write_custom_rom_dq6_fail.log`). After reflowing the
 DQ6 connection, the ID read correctly again and a bit-6 test passed for
 `0x0000`, `0x0040`, `0x00DD`, `0x1234`, `0xFFFF`, and `0x00FF`; sector 0 was
 erased again. The MX29GL128E has no Unlock Bypass (`0x20`) command, so the
@@ -199,7 +199,7 @@ partial 5-word non-contiguous page, a non-erased `0x1234 -> 0x0034` word,
 and erase-all. The integrated writer programmed sector 4 (60,238 words) and
 verified it in 8.6 s. The first single-word writer run failed transiently at
 sector 4 word `0x0450EF` (target `0x003F`, read `0xFFFF`) after verifying
-sectors 0-3 (`~/GB_SW/write_tobi_single_fail.log`); isolated cell tests then
+sectors 0-3 (`~/GB_SW/write_custom_rom_single_fail.log`); isolated cell tests then
 programmed `0x0450EF <- 0x003F` and neighbor `0x04512F <- 0x003F` cleanly,
 so the cell was not bad. The old single-word writer is kept as
 `~/GB_SW/gb_write_mxic_single` (SHA-256
@@ -209,11 +209,11 @@ source `.c` SHA-256
 
 The first full write with the write-buffer writer completed with exit code 0
 in 1232.5 s: 5 sectors unchanged, 122 erased, 123 programmed (7,327,712
-words; `~/GB_SW/write_tobi_a21_fail.log`). However, two independent full
+words; `~/GB_SW/write_custom_rom_a21_fail.log`). However, two independent full
 `gb_dump` readbacks were byte-identical to each other and did **not** match
-`tobi.bin`: both had SHA-256
+`custom_rom.bin`: both had SHA-256
 `27e13b4bb10809708849c809f7d1790448cad17eb11143891cb47a84ec2b0508`, while
-`tobi.bin` is
+`custom_rom.bin` is
 `46fb31297129d853e4be8edb56fc06adf57e30787e77ebfe79b0285ce83b26cd`.
 Analysis showed A21 was stuck high: for every sector `s`, the readback
 contained target sector `(s | 32)` (sectors 0-31 mirrored 32-63; sectors
@@ -224,30 +224,30 @@ forcing `OLATB` to `0x80` or `0x00` still read `GPIOB=0x80`, and flash reads
 were identical for A21=0 and A21=1. This was a hardware solder bridge:
 MCP23017 `GPB7` drives net `/A21` to MX29GL128E pin 15, adjacent to pin 14
 (`RESET#`) and pin 16 (`WP#/ACC`), both tied to `+3.3V`. Fault notes were
-saved as `~/GB_SW/tobi_a21_fault_2026-12-20.txt`.
+saved as `~/GB_SW/custom_rom_a21_fault_2026-12-20.txt`.
 
 After the user removed the solder bridge, the A21 diagnostic passed:
 `GPIOB` bit 7 followed `OLATB` bit 7 (`0x00 -> 0x00`, `0x80 -> 0x80`), the
 flash ID still read `0x00C2 / 0x227E 0x2221 0x2201`, and word `0x000000`
 (A21=0) read `0x0000` while word `0x200000` (A21=1) read `0x800C`. A fresh
 dry-run reported 88 sectors unchanged and 40 sectors to erase/program
-(`~/GB_SW/dryrun_tobi_retry.log`). The actual retry:
+(`~/GB_SW/dryrun_custom_rom_retry.log`). The actual retry:
 
 ```bash
-~/GB_SW/gb_write_mxic --no-id-check -y ~/GB_SW/tobi.bin
+~/GB_SW/gb_write_mxic --no-id-check -y ~/GB_SW/custom_rom.bin
 ```
 
 completed with exit code 0 in 469.4 s: 88 sectors unchanged, 40 erased, 40
 programmed (2,439,670 words), with no failures, aborts, or protection
-timeouts (`~/GB_SW/write_tobi_retry.log`).
+timeouts (`~/GB_SW/write_custom_rom_retry.log`).
 
 ## Readback verification
 
 Two independent full 16 MiB `gb_dump` readbacks after the retry:
 
-- `~/GB_SW/readback_tobi_retry_a/flash_dump.bin`: SHA-256 `46fb31297129d853e4be8edb56fc06adf57e30787e77ebfe79b0285ce83b26cd`
-- `~/GB_SW/readback_tobi_retry_b/flash_dump.bin`: SHA-256 `46fb31297129d853e4be8edb56fc06adf57e30787e77ebfe79b0285ce83b26cd`
+- `~/GB_SW/readback_custom_rom_retry_a/flash_dump.bin`: SHA-256 `46fb31297129d853e4be8edb56fc06adf57e30787e77ebfe79b0285ce83b26cd`
+- `~/GB_SW/readback_custom_rom_retry_b/flash_dump.bin`: SHA-256 `46fb31297129d853e4be8edb56fc06adf57e30787e77ebfe79b0285ce83b26cd`
 
-Both matched `~/GB_SW/tobi.bin` (`46fb3129…`) byte-for-byte. The flash now
-carries `tobi.bin`. Flashing/readback is not gameplay verification; no board
+Both matched `~/GB_SW/custom_rom.bin` (`46fb3129…`) byte-for-byte. The flash now
+carries `custom_rom.bin`. Flashing/readback is not gameplay verification; no board
 gameplay result is claimed.
